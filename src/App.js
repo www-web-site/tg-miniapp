@@ -1,23 +1,28 @@
-import logo from './logo.svg';
-import './App.css';
+import { useEffect } from "react";
+import WebApp from "@twa-dev/sdk";
+import "./App.css";
 
 function App() {
+  useEffect(() => {
+    WebApp.ready();
+    WebApp.expand();
+  }, []);
+
+  const user = WebApp.initDataUnsafe?.user;
+
+  const handleClick = () => {
+    WebApp.sendData("Пользователь нажал кнопку 🚀");
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container">
+      <img
+        src={user?.photo_url || "https://cdn-icons-png.flaticon.com/512/9131/9131529.png"}
+        alt="Avatar"
+      />
+      <h2>Привет, {user?.first_name || "гость"} 👋</h2>
+      <p>Добро пожаловать в мой Telegram Mini App!</p>
+      <button onClick={handleClick}>Отправить данные боту</button>
     </div>
   );
 }
